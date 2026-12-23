@@ -286,11 +286,18 @@ function isTouchDevice() {
         navigator.msMaxTouchPoints > 0 // Older IE/Edge
     );
 }
-
+let touchX = 0;
+let touchY = 0;
 function touchInput(e) {
     e.preventDefault();
     const touch = e.touches[0];
-    console.log(touch.clientX / canvas.width)
+    touchX = touch.clientX - canvas.offsetLeft;
+    touchY = touch.clientY - canvas.offsetTop;
+    if (touchY > canvas.height * 2/3){
+        if ((event.key == ' ') && (detectOnGround())) {
+            accy = jump_acc;
+        }
+    }
     
 }
 if(isTouchDevice()){
