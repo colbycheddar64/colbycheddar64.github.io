@@ -61,7 +61,7 @@ const xmlString = `
             <x>-1</x>
             <y>-5</y>
             <width>9</width>
-            <type>bounce</type>
+            <type>ice</type>
           </platform>
           <platform>
             <x>8</x>
@@ -88,7 +88,7 @@ const xmlString = `
           </start>
           <end>
             <x>0</x>
-            <y>-9</y>
+            <y>-7</y>
           </end>
       </root>`;
 
@@ -109,10 +109,13 @@ const xmlString = `
   const parser = new DOMParser();
   const xmlDoc = parser.parseFromString(xmlString, "text/xml");
   const start_xml = xmlDoc.getElementsByTagName("start");
+  const end_xml = xmlDoc.getElementsByTagName("end");
   const plats_xml = xmlDoc.getElementsByTagName("platform");
   const bmps_xml = xmlDoc.getElementsByTagName("bumper");
   x = Number(start_xml[0].getElementsByTagName("x")[0].childNodes[0].nodeValue) * block_width;
   y = Number(start_xml[0].getElementsByTagName("y")[0].childNodes[0].nodeValue) * block_width;
+  let endX = Number(end_xml[0].getElementsByTagName("x")[0].childNodes[0].nodeValue);
+  let endY = Number(end_xml[0].getElementsByTagName("y")[0].childNodes[0].nodeValue);
   for (let i = 0; i < plats_xml.length; i++) {
     let NewPlat = {}
     let plat = plats_xml[i];
@@ -214,7 +217,7 @@ for ( bmpr of bumpers ){
 }
 }
 function endGoalReached(){
-  if ((x + block_width * 2 >= endX * block_width) && (x <= (endX + 1) * block_width) && (y >= endY * block_width) && (y + accy <= (endY) * block_width + block_width)){
+  if ((x + block_width * 2 >= endX * block_width) && (x <= (endX + 1) * block_width) && (y >= endY * block_width - block_width) && (y <= (endY) * block_width + block_width * 2)){
     time_end = Math.floor(Date.now() / 1000);
     let params = new URLSearchParams(document.location.search);
     let name = params.get("name"); // "Jonathan"
@@ -289,8 +292,6 @@ ctx.drawImage(bumper, (bX * block_width) - x + canvas.width / 2, (bY * block_wid
 }
 }
 let onGround = false;
-let endX = 0;
-let endY = -9;
 function isTouchDevice() {
     return (
         'ontouchstart' in window || // Most mobile browsers
