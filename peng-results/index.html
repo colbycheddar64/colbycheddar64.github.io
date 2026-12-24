@@ -1,9 +1,33 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Results </title>
+  <link href="https://fonts.googleapis.com/css?family=Arizonia" rel="stylesheet">
+  <style>
+    body {
+      background: #bb1714;
+      font-family: 'Arizonia', cursive;
+      font-size: 22px;
+    }
+    h1 {
+  color: rgb(4, 255, 0);
+  }
+  </style>
+  <title>Results </title>
 </head>
 <body>
-<h1>Merry Christmas!</h1>
+<h1 id="s1">Merry Christmas, </h1>
+<h2 id="s2">Time: </h2>
 </body>
+<script>
+let params = new URLSearchParams(document.location.search);
+let name = params.get("name");
+let time = Number(params.get("time"));
+console.log(name)
+document.getElementById("s1").innerHTML = ("Merry Christmas, " + name + "!");
+let bottom_num = (time % 60);
+if (bottom_num < 10){
+  bottom_num = ("0" + bottom_num);
+}
+document.getElementById("s2").innerHTML = ("Time: " + Math.floor(time / 60) + ":" + bottom_num);
+</script>
 </html>
