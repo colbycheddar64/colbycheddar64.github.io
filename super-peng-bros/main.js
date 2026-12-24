@@ -368,9 +368,9 @@ function animate(tick) {
     }
     //ctx.scale(dir, 1);
     //ctx.translate(0 - (block_width * 2), 0);
-    ctx.drawImage(left_btn, 0, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
-    ctx.drawImage(right_btn, canvas.width / 3, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
-    ctx.drawImage(jump_btn, canvas.width * 2/3, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
+    //ctx.drawImage(left_btn, 0, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
+    //ctx.drawImage(right_btn, canvas.width / 3, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
+    //ctx.drawImage(jump_btn, canvas.width * 2/3, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
     requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);
