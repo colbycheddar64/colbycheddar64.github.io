@@ -213,7 +213,12 @@ for ( bmpr of bumpers ){
       }
 }
 }
-
+function endGoalReached(){
+  if ((x + block_width * 2 >= endX * block_width) && (x <= (endX + 1) * block_width) && (y >= endY * block_width) && (y + accy <= (endY) * block_width)){
+    time_end = Math.floor(Date.now() / 1000);
+    console.log(time_end - time_start);
+  }
+}
 function detectOnGround(){
   if (y == 0) {
     return true;
@@ -241,9 +246,6 @@ window.addEventListener('keydown', function(event) {
   }
   if ((event.key == ' ') && (detectOnGround())) {
     accy = jump_acc;
-    if (acc > 0){
-      
-    }
   }
 });
 
@@ -284,7 +286,8 @@ ctx.drawImage(bumper, (bX * block_width) - x + canvas.width / 2, (bY * block_wid
 }
 }
 let onGround = false;
-
+let endX = 0;
+let endY = -9;
 function isTouchDevice() {
     return (
         'ontouchstart' in window || // Most mobile browsers
@@ -302,7 +305,13 @@ function touchInput(e) {
 if(isTouchDevice()){
 canvas.addEventListener('touchstart', touchInput, false);
 }
+let time = 0;
+const time_start = Math.floor(Date.now() / 1000);
+let time_end = Math.floor(Date.now() / 1000);
 function animate(tick) {
+    endGoalReached();
+    time += tick;
+    console.log(time / 30)
     if (prevTime === null) {
       prevTime = tick;
       return;
@@ -343,8 +352,6 @@ function animate(tick) {
     for ( bump of bumpers ){
       drawBumper(bump.bX, bump.bY);
     }
-    let endX = 0;
-    let endY = -9;
     //drawIcePlatform(0, canvas.height - block_width * 5, 8);
     ctx.drawImage(end_goal, (endX * block_width) - x + canvas.width / 2, (endY * block_width) - y + block_width + canvas.height / 2, block_width, block_width);
     if (dir == -1){
