@@ -216,7 +216,10 @@ for ( bmpr of bumpers ){
 function endGoalReached(){
   if ((x + block_width * 2 >= endX * block_width) && (x <= (endX + 1) * block_width) && (y >= endY * block_width) && (y + accy <= (endY) * block_width)){
     time_end = Math.floor(Date.now() / 1000);
-    console.log(time_end - time_start);
+    let params = new URLSearchParams(document.location.search);
+    let name = params.get("name"); // "Jonathan"
+    console.log(name)
+    window.location.replace("https://colbycheddar64.github.io/peng-results?time=" + (time_end - time_start) + "&name=" + name)
   }
 }
 function detectOnGround(){
@@ -300,7 +303,6 @@ function touchInput(e) {
     e.preventDefault();
     const touch = e.touches[0];
     console.log(touch.clientX / canvas.width)
-    
 }
 if(isTouchDevice()){
 canvas.addEventListener('touchstart', touchInput, false);
