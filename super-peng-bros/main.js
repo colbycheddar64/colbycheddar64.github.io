@@ -12,6 +12,8 @@ const penguin = new Image();
 penguin.src = ("img/penguin.png");
 const ice_block = new Image();
 ice_block.src = ("img/ice.bmp");
+const end_goal = new Image();
+end_goal.src = ("img/goal.bmp");
 const bounce_block = new Image();
 bounce_block.src = ("img/bounce.bmp");
 const semi_block = new Image();
@@ -68,7 +70,7 @@ const xmlString = `
             <type>ice</type>
           </platform>
           <bumper>
-            <x>21</x>
+            <x>20</x>
             <y>-15</y>
             <scroll>y</scroll>
             <length>5</length>
@@ -84,6 +86,10 @@ const xmlString = `
             <x>0</x>
             <y>-1</y>
           </start>
+          <end>
+            <x>0</x>
+            <y>-9</y>
+          </end>
       </root>`;
 
   /*let file = new File([Blob], 'level.xml')
@@ -337,7 +343,10 @@ function animate(tick) {
     for ( bump of bumpers ){
       drawBumper(bump.bX, bump.bY);
     }
+    let endX = 0;
+    let endY = -9;
     //drawIcePlatform(0, canvas.height - block_width * 5, 8);
+    ctx.drawImage(end_goal, (endX * block_width) - x + canvas.width / 2, (endY * block_width) - y + block_width + canvas.height / 2, block_width, block_width);
     if (dir == -1){
       ctx.save();
       //ctx.translate(penguin.width, 0);
