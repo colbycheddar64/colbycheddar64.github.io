@@ -214,7 +214,7 @@ for ( bmpr of bumpers ){
 }
 }
 function endGoalReached(){
-  if ((x + block_width * 2 >= endX * block_width) && (x <= (endX + 1) * block_width) && (y >= endY * block_width) && (y + accy <= (endY) * block_width)){
+  if ((x + block_width * 2 >= endX * block_width) && (x <= (endX + 1) * block_width) && (y >= endY * block_width) && (y + accy <= (endY) * block_width + block_width)){
     time_end = Math.floor(Date.now() / 1000);
     let params = new URLSearchParams(document.location.search);
     let name = params.get("name"); // "Jonathan"
