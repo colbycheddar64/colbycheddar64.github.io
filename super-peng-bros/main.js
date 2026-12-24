@@ -59,7 +59,7 @@ const xmlString = `
             <x>-1</x>
             <y>-5</y>
             <width>9</width>
-            <type>semi-solid</type>
+            <type>bounce</type>
           </platform>
           <platform>
             <x>8</x>
@@ -68,7 +68,7 @@ const xmlString = `
             <type>ice</type>
           </platform>
           <bumper>
-            <x>22</x>
+            <x>21</x>
             <y>-15</y>
             <scroll>y</scroll>
             <length>5</length>
@@ -227,10 +227,10 @@ function detectOnGround(){
   return false;
 }
 window.addEventListener('keydown', function(event) {
-  if (event.key == 'a'){
+  if ((event.key == 'a')||(event.key == 'A')){
     dir = -1;
   }
-  if (event.key == 'd'){
+  if ((event.key == 'd')||(event.key == 'D')){
     dir = 1;
   }
   if ((event.key == ' ') && (detectOnGround())) {
@@ -286,24 +286,15 @@ function isTouchDevice() {
         navigator.msMaxTouchPoints > 0 // Older IE/Edge
     );
 }
-let touchX = 0;
-let touchY = 0;
+
 function touchInput(e) {
     e.preventDefault();
     const touch = e.touches[0];
-    touchX = touch.clientX - canvas.offsetLeft;
-    touchY = touch.clientY - canvas.offsetTop;
-    if (touchY > canvas.height * 2/3){
-        if ((event.key == ' ') && (detectOnGround())) {
-            accy = jump_acc;
-        }
-    }
+    console.log(touch.clientX / canvas.width)
     
 }
-touchdevice = isTouchDevice()
 if(isTouchDevice()){
 canvas.addEventListener('touchstart', touchInput, false);
-console.log("This has a touchscreen.")
 }
 function animate(tick) {
     if (prevTime === null) {
@@ -359,12 +350,10 @@ function animate(tick) {
     }
     //ctx.scale(dir, 1);
     //ctx.translate(0 - (block_width * 2), 0);
-    if (touchdevice == true){
     ctx.drawImage(left_btn, 0, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
     ctx.drawImage(right_btn, canvas.width / 3, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
     ctx.drawImage(jump_btn, canvas.width * 2/3, canvas.height * 2/3, canvas.width / 3, canvas.height / 3);
     requestAnimationFrame(animate);
-    }
 }
 requestAnimationFrame(animate);
 animate();
