@@ -191,7 +191,7 @@ let bumpers = [];
             <x>50</x>
             <y>-4</y>
             <width>8</width>
-            <type>bounce</type>
+            <type>ice</type>
           </platform>
           <bumper>
             <x>50</x>
