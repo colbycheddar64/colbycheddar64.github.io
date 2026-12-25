@@ -55,7 +55,7 @@ let accy = 0;
 let plats = [];
 let walls = [];
 let bumpers = [];
-const xmlString = `
+/*const xmlString = `
           <root>
           <platform>
             <x>-1</x>
@@ -89,6 +89,132 @@ const xmlString = `
           <end>
             <x>0</x>
             <y>-7</y>
+          </end>
+      </root>`;*/
+
+  const xmlString = `
+          <root>
+          <start>
+            <x>3</x>
+            <y>-1</y>
+          </start>
+          <platform>
+            <x>0</x>
+            <y>0</y>
+            <width>150</width>
+            <type>ice</type>
+          </platform>
+          <wall>
+            <x>0</x>
+            <y>-40</y>
+            <height>40</height>
+            <type>ice</type>
+          </wall>
+          <platform>
+            <x>12</x>
+            <y>-4</y>
+            <width>6</width>
+            <type>ice</type>
+          </platform>
+          <platform>
+            <x>1</x>
+            <y>-8</y>
+            <width>5</width>
+            <type>bounce</type>
+          </platform>
+          <platform>
+            <x>6</x>
+            <y>-8</y>
+            <width>6</width>
+            <type>ice</type>
+          </platform>
+          <platform>
+            <x>6</x>
+            <y>-16</y>
+            <width>10</width>
+            <type>ice</type>
+          </platform>
+          <platform>
+            <x>22</x>
+            <y>-15</y>
+            <width>5</width>
+            <type>ice</type>
+          </platform>
+          <wall>
+            <x>24</x>
+            <y>-14</y>
+            <height>14</height>
+            <type>ice</type>
+          </wall>
+          <bumper>
+            <x>18</x>
+            <y>-19</y>
+            <scroll>x</scroll>
+            <length>10</length>
+            <speed>3</speed>
+          </bumper>
+          <platform>
+            <x>24</x>
+            <y>-24</y>
+            <width>7</width>
+            <type>ice</type>
+          </platform>
+          <platform>
+            <x>39</x>
+            <y>-24</y>
+            <width>7</width>
+            <type>ice</type>
+          </platform>
+          <wall>
+            <x>39</x>
+            <y>-9</y>
+            <height>9</height>
+            <type>ice</type>
+          </wall>
+          <bumper>
+            <x>33</x>
+            <y>-5</y>
+          </bumper>
+          <platform>
+            <x>38</x>
+            <y>-10</y>
+            <width>3</width>
+            <type>ice</type>
+          </platform>
+          <wall>
+            <x>49</x>
+            <y>-40</y>
+            <height>32</height>
+            <type>ice</type>
+          </wall>
+          <platform>
+            <x>50</x>
+            <y>-4</y>
+            <width>8</width>
+            <type>bounce</type>
+          </platform>
+          <bumper>
+            <x>50</x>
+            <y>-11</y>
+            <scroll>x</scroll>
+            <length>10</length>
+            <speed>3</speed>
+          </bumper>
+          <platform>
+            <x>55</x>
+            <y>-14</y>
+            <width>12</width>
+            <type>ice</type>
+          </platform>
+          <wall>
+            <x>67</x>
+            <y>-40</y>
+            <height>40</height>
+            <type>ice</type>
+          </wall>
+          <end>
+            <x>65</x>
+            <y>-16</y>
           </end>
       </root>`;
 
@@ -155,8 +281,8 @@ const xmlString = `
 
 //plats[0] = {platX: -1, platY: -5, platWidth: 9, type: "ice"}
 //plats[1] = {platX: 25, platY: -5, platWidth: 9, type: "ice"}
-plats[2] = {platX: -1, platY: -15, platWidth: 9, type: "ice"}
-plats[3] = {platX: 25, platY: -15, platWidth: 9, type: "ice"}
+//plats[2] = {platX: -1, platY: -15, platWidth: 9, type: "ice"}
+//plats[3] = {platX: 25, platY: -15, platWidth: 9, type: "ice"}
 function ceilCollide(){
 for ( platform of plats ){
       if ((platform.type != "semi-solid") && (x >= (platform.platX * block_width) - block_width * 2) && (x <= (platform.platX * block_width) + (platform.platWidth) * block_width) && (y >= (platform.platY * block_width) + block_width / 2) && (y + accy <= (platform.platY * block_width) + block_width * 2)){
